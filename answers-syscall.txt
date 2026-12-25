@@ -1,0 +1,23 @@
+Q1. Looking at the backtrace output, which function called syscall?
+    ans: it is usertrap() which is in kernel/trap.c
+
+Q2. What is the value of p->trapframe->a7 and what does that value represent?
+    ans: p->trapframe->a7 = 15;  15 is a number correspond to the macro SYS_open 
+         which is the first system call the init.c make. (init is the first program that's boot xv6)
+
+Q3. What was the previous mode that the CPU was in?
+    ans: $sstatus is 2(1) 00000022(8). the first fo the first 8 bit from this register means SSP,
+         which means prviledge previous mode. 2 in hex is 0010 so 0=User.
+
+Q4. Write down the assmebly instruction the kernel is panicking at.
+    Which register correspond to the character num?
+    ans: 80001d7a:	00002683          	lw	a3,0(zero) # 0 <_entry-0x80000000>
+         which means the register of num is a3. 
+
+Q5. Why does kernel crash? is it confirm by scause value above?
+    ans: it crash because num try to access the number in address 0, which is not mapped in figure 3.3 
+         in textbook. this is confirm by scause = 0xd(13, load page fault) & stval = 0x0 (faulting address).
+         since this happens in kernel mode, kerneltrap() panics.
+
+Q6. what is the name of the process that was running when kernel panicked? what is the pid?
+    ans: p->name = "init", p->pid = 1.
