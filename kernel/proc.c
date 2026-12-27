@@ -291,6 +291,10 @@ kfork(void)
 
   pid = np->pid;
 
+  // copy mask & allowed_path
+  np->mask = p->mask;
+  safestrcpy(np->allowed_path, p->allowed_path, MAXPATH);
+
   release(&np->lock);
 
   acquire(&wait_lock);
